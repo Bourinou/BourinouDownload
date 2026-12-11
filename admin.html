@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · BourinouDownload</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+<link rel="stylesheet" href="/style.css">
+<style>
+.pill{font-size:.85rem;color:var(--mu);min-width:7rem;text-align:right}
+.lien{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem;background:#fff;border:2px dashed var(--cyan);border-radius:8px;padding:.7rem .9rem}
+.lien code{flex:1;font:700 1.05rem ui-monospace,Consolas,monospace;color:var(--rose-fonce);overflow-wrap:anywhere}
+.adds{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.row{display:grid;grid-template-columns:40px 1fr auto;gap:.4rem .8rem;align-items:center;background:var(--carte);border:2px solid var(--cyan);border-radius:8px;box-shadow:4px 4px 0 var(--cyan);padding:.8rem 1rem;margin-bottom:1.1rem;transition:var(--anim)}
+.row:focus-within{border-color:var(--rose);box-shadow:6px 6px 0 var(--rose)}
+.row.bad{border-color:var(--ko);box-shadow:4px 4px 0 var(--ko)}
+.row .i{font-size:1.7rem;grid-row:span 2;text-align:center}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:#fff;border:2px solid var(--bordure);border-radius:6px;padding:.4rem .7rem}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+input.p,textarea{font:.85rem/1.5 ui-monospace,Consolas,monospace;color:var(--tx2)}
+.acts{display:flex;gap:.2rem;grid-row:span 2;align-self:center}
+.ico{font:inherit;font-weight:800;background:transparent;color:var(--mu);border:2px solid transparent;border-radius:6px;padding:.25rem .55rem;cursor:pointer;transition:var(--anim)}
+.ico:hover:not(:disabled){color:var(--tx);border-color:var(--cyan);background:rgba(242,194,48,.16)}.ico:disabled{opacity:.3;cursor:default}
+.st{grid-column:2;font-size:.85rem;color:var(--mu)}.st.ok{color:var(--ok)}.st.ko{color:var(--ko)}
+details.json{background:var(--carte);border:2px solid var(--bordure);border-radius:8px;padding:.8rem 1rem;margin-top:.6rem}
+details.json summary{font-weight:700;cursor:pointer}details.json[open]{border-color:var(--cyan);box-shadow:4px 4px 0 var(--cyan)}
+details.json textarea{min-height:12rem;margin:.8rem 0;resize:vertical}
+.jbar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.logs{background:#fff;border:2px solid var(--bordure);border-radius:8px;padding:.7rem 1rem;font:.82rem/1.6 ui-monospace,Consolas,monospace;max-height:260px;overflow:auto;color:var(--tx2);white-space:pre-wrap;overflow-wrap:anywhere}
+.off{text-align:center;padding-top:5rem}
+.dl{background:var(--carte);border:2px solid var(--cyan);border-radius:8px;box-shadow:4px 4px 0 var(--cyan);padding:.8rem 1rem;margin-bottom:1rem}
+.dl.fini{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}.dl.coupe{border-color:var(--bordure);box-shadow:4px 4px 0 var(--bordure);opacity:.75}
+.dl-h{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}.dl-h b{flex:1;min-width:0;overflow-wrap:anywhere}
+.dl-pc{font-family:"Press Start 2P",monospace;font-size:.75rem;color:var(--rose-fonce)}
+.dl-qui{font-size:.85rem;color:var(--tx2);margin:.15rem 0 .5rem}.dl-qui small{color:var(--mu)}
+.barre{height:16px;background:#fff;border:2px solid var(--tx);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--cyan) 0 10px,var(--rose) 10px 20px);background-size:28px 28px;transition:width .8s linear;animation:defile 1s linear infinite}
+.dl.fini .barre i{background:var(--ok);animation:none}.dl.coupe .barre i{background:var(--bordure);animation:none}
+.dl-pied{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--mu);margin-top:.35rem}
+.limites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:.5rem}
+.limites label{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;font-weight:600;font-size:.9rem}
+details.hist{margin-top:1rem}details.hist summary{font-weight:700;cursor:pointer;margin-bottom:.6rem}
+@keyframes defile{to{background-position:28px 0}}
+@media(max-width:600px){.row{grid-template-columns:30px 1fr}.row>*:not(.i){grid-column:2}.row .i{grid-row:1/span 4}.acts{grid-row:auto}.pill{display:none}}
+</style></head><body>
+<nav class="nav"><span class="logo">Bourinou</span><span class="tag">Download · admin</span><span class="sp"></span>
+  <span class="pill" id="pill"></span>
+  <a class="btn sec" id="view" target="_blank" rel="noopener">Voir la page</a>
+  <button class="btn rouge" id="quit">Éteindre</button></nav>
+<main id="app">
+<div class="cadre avec-mascotte"><img class="mascotte" src="/img/rinlen.webp" alt=""><span class="badge">02</span>
+  <h1>Partage de fichiers</h1>
+  <p class="sous">Le lien à donner à tes potes :</p>
+  <div class="lien"><code id="link"></code><button class="btn" id="copy">Copier</button></div>
+</div>
+<div id="err"></div>
+
+<h2>Fichiers et dossiers partagés</h2>
+<div class="adds">
+  <button class="btn" id="addFile">＋ Fichier(s)…</button>
+  <button class="btn sec" id="addDir">＋ Dossier…</button>
+</div>
+<div id="list"></div>
+<details class="json"><summary>Modifier files.json à la main</summary>
+  <textarea id="raw" spellcheck="false"></textarea>
+  <div class="jbar"><button class="btn" id="saveRaw">Enregistrer le JSON</button><span class="mu" id="rawMsg">Les chemins peuvent garder leurs \ simples, comme « Copier en tant que chemin ».</span></div>
+</details>
+
+<h2>Limites</h2>
+<div class="limites">
+  <label>Téléchargements à la fois par personne<input type="number" id="perVisitor" min="0" max="100" step="1"></label>
+  <label>Téléchargements à la fois en tout<input type="number" id="total" min="0" max="1000" step="1"></label>
+  <label>Débit d'envoi max en Mb/s<input type="number" id="maxMbps" min="0" max="100000" step="0.1"></label>
+</div>
+<p class="mu">0 = pas de limite. Le débit est partagé entre tous les téléchargements et change en direct, même pendant un envoi.</p>
+
+<h2>Téléchargements</h2>
+<div id="dls"><p class="vide">Personne ne télécharge pour l'instant… OwO</p></div>
+<details class="hist"><summary>Historique</summary><div class="logs" id="logs">Rien pour l'instant…</div></details>
+</main>
+<script src="/format.js"></script><script src="/admin-page.js"></script>
+</body></html>

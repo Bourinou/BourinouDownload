@@ -1,0 +1,15 @@
+# Lien internet HTTPS : box (port DOWNLOAD_PORT) → Caddy (ce PC, même port) → BourinouDownload (127.0.0.1:3002).
+# Certificat Let's Encrypt obtenu par le DNS de Cloudflare : aucun port 80 à ouvrir.
+# DOWNLOAD_DOMAIN, DOWNLOAD_PORT et CF_API_TOKEN viennent du .env (start.js le passe à Caddy avec --envfile).
+{
+	admin off
+	auto_https disable_redirects
+}
+
+{$DOWNLOAD_DOMAIN}:{$DOWNLOAD_PORT:443} {
+	tls {
+		dns cloudflare {$CF_API_TOKEN}
+	}
+	encode gzip
+	reverse_proxy 127.0.0.1:3002
+}

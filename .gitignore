@@ -1,0 +1,18 @@
+# Données perso : la liste partagée, ses sauvegardes, les réglages, le secret des liens et les journaux (IP des visiteurs)
+files.json
+files.json.bak
+files.json.tmp
+files.json.casse
+settings.json
+.id-secret
+crc-cache.json
+crc-cache.json.tmp
+*.log
+# Réglages et secrets locaux, Caddy téléchargé
+.env
+internet/.env
+internet/caddy
+internet/caddy.exe
+internet/caddy.log
+.autostart-configure
+BourinouDownload.exe

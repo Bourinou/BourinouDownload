@@ -1,0 +1,13 @@
+{
+  "name": "bourinoudownload",
+  "version": "1.0.0",
+  "description": "Partage de fichiers et dossiers depuis ton PC, en HTTPS derrière Caddy, avec une admin locale.",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": "^20.15 || >=22.2" },
+  "scripts": {
+    "start": "node start.js",
+    "admin": "node start.js --admin",
+    "get-caddy": "node get-caddy.js"
+  }
+}

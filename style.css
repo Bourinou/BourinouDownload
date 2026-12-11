@@ -1,0 +1,73 @@
+/* BourinouDownload : style commun (page publique + admin), couleurs Kagamine Rin & Len pour aller avec le « 02 » : jaune, orange, crème. */
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(/fonts/poppins-700.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(/fonts/poppins-800.woff2) format("woff2")}
+@font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(/fonts/pressstart-400.woff2) format("woff2")}
+
+/* --cyan = jaune (cheveux), --rose = orange (accent de Rin), --rose-fonce = orange foncé lisible */
+:root{--cyan:#F2C230;--rose:#FFA552;--rose-fonce:#C2650F;--fond:#FFF4D6;--carte:#FFFAEA;--bandeau:#FFEAAE;--bordure:#F0D88C;
+  --tx:#2D3748;--tx2:#4A5568;--mu:#718096;--ok:#23845a;--ko:#d6455d;--anim:all .2s cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light;scrollbar-color:var(--cyan) var(--fond)}
+body{font:16px/1.6 Poppins,"Segoe UI",system-ui,sans-serif;color:var(--tx);background:var(--fond);min-height:100vh;display:flex;flex-direction:column}
+::selection{background:var(--rose);color:var(--tx)}
+a{color:inherit;text-decoration:none;transition:var(--anim)}
+::-webkit-scrollbar{width:14px}::-webkit-scrollbar-track{background:var(--fond)}
+::-webkit-scrollbar-thumb{background:var(--cyan);border:3px solid var(--fond);border-radius:7px}
+
+/* barre du haut, comme la navigation du portfolio */
+.nav{position:sticky;top:0;z-index:5;background:var(--bandeau);border-bottom:2px solid var(--cyan);padding:.7rem 2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+/* Même place du logo que sur le portfolio : là-bas logo et menu (882px à eux deux, marges comprises) sont répartis
+   avec space-evenly sur grand écran, soit un tiers de la place restante de chaque côté. */
+@media(min-width:1101px){.nav{padding-inline:calc((100% - 882px)/3)}}
+@media(max-width:480px){.nav{padding-inline:.75rem}}
+.logo{font-weight:800;font-size:1.15rem;text-shadow:2px 2px 0 var(--rose);animation:lueurLogo 1.2s ease-in-out infinite alternate}
+.nav .sp{flex:1}.nav .tag{color:var(--rose-fonce);font-weight:600}
+
+main{width:100%;max-width:880px;margin:0 auto;padding:2.6rem 1.25rem 3rem;flex:1}
+
+/* Rin & Len posés derrière le haut du cadre, comme Miku sur le portfolio */
+.mascotte{position:absolute;bottom:calc(100% - 3px);left:24px;width:190px;height:auto;z-index:1;pointer-events:none;user-select:none}
+.avec-mascotte{margin-top:5rem}
+
+/* grand cadre d'en-tête + badge pixel penché (le « 01 » du portfolio) */
+.cadre{position:relative;background:var(--carte);border:3px solid var(--cyan);border-radius:14px;box-shadow:8px 8px 0 var(--rose);padding:2.4rem 2rem 2rem;margin-bottom:2.2rem}
+.badge{position:absolute;top:-16px;right:24px;font-family:"Press Start 2P",monospace;font-size:.8rem;line-height:1;color:#fff;background:var(--rose);border:3px solid #fff;box-shadow:3px 3px 0 var(--cyan);padding:.55rem .65rem;transform:rotate(12deg)}
+h1{font-weight:800;font-size:2.1rem;line-height:1.25;filter:drop-shadow(4px 4px 0 var(--rose));overflow-wrap:anywhere;animation:lueurNom 1.5s ease-in-out infinite alternate}
+h2{font-weight:800;font-size:1.3rem;text-shadow:3px 3px 0 var(--rose);margin:2.2rem 0 1rem}
+.sous{color:var(--rose-fonce);font-size:1.1rem;margin-top:.5rem;overflow-wrap:anywhere}
+.sous a{text-decoration:underline 2px var(--rose);text-underline-offset:4px}.sous a:hover{color:var(--tx)}
+
+/* cartes (fichiers) */
+.carte{display:flex;align-items:center;gap:1rem;background:var(--carte);border:2px solid var(--cyan);border-radius:8px;box-shadow:4px 4px 0 var(--cyan);padding:1rem 1.1rem;margin-bottom:1.1rem;transition:var(--anim)}
+.carte:hover:not(.off){transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--rose);border-color:var(--rose)}
+.carte.off{opacity:.55;box-shadow:4px 4px 0 var(--bordure);border-color:var(--bordure)}
+.m{flex:1;min-width:0;display:flex;align-items:center;gap:1rem}
+.i{font-size:1.9rem;line-height:1}
+.t{flex:1;min-width:0;display:flex;flex-direction:column}
+.t b{font-weight:700;overflow-wrap:anywhere}.t small{color:var(--mu);font-size:.88rem;overflow-wrap:anywhere}
+
+/* boutons du portfolio */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:inherit;font-weight:800;color:var(--tx);background:rgba(242,194,48,.16);border:2px solid var(--cyan);border-radius:8px;box-shadow:4px 4px 0 var(--cyan);padding:.5rem 1.1rem;cursor:pointer;white-space:nowrap;transition:var(--anim)}
+.btn:hover{border-color:var(--rose);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rose);filter:brightness(1.075)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cyan)}
+.btn.sec{background:transparent;font-weight:600}
+.btn.rouge{background:transparent;color:var(--ko);border-color:var(--ko);box-shadow:4px 4px 0 var(--ko)}
+.btn.rouge:hover{box-shadow:6px 6px 0 var(--ko);border-color:var(--ko)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none;box-shadow:4px 4px 0 var(--cyan)}
+.btn.big{margin-bottom:1.4rem;padding:.8rem 1.6rem}
+
+.mu{color:var(--mu)}
+.vide{text-align:center;color:var(--mu);padding:1.6rem}
+.err{background:#ffe6d6;border:2px solid var(--ko);border-radius:8px;box-shadow:4px 4px 0 var(--ko);padding:.8rem 1rem;margin-bottom:1.2rem}
+footer{text-align:center;color:var(--rose-fonce);background:var(--bandeau);border-top:2px solid var(--cyan);padding:1.1rem;font-size:.95rem}
+
+@keyframes lueurNom{0%{filter:drop-shadow(3px 3px 0 var(--rose))}100%{filter:drop-shadow(5px 5px 0 var(--rose)) drop-shadow(0 0 8px rgba(242,194,48,.6))}}
+@keyframes lueurLogo{0%{text-shadow:2px 2px 0 var(--rose)}100%{text-shadow:2px 2px 0 var(--rose),0 0 12px #fff}}
+@media(max-width:600px){main{padding:2rem .8rem}.cadre{padding:2.2rem 1.1rem 1.4rem}h1{font-size:1.6rem}.carte{flex-wrap:wrap}.carte .m{flex-basis:100%}.carte .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--carte);border:3px solid var(--rose-fonce);border-radius:8px;box-shadow:6px 6px 0 var(--rose);padding:.8rem 1.1rem;font-weight:600;color:var(--tx);z-index:10;animation:toast .25s ease-out}
+@keyframes toast{from{opacity:0;transform:translate(-50%,10px)}}
